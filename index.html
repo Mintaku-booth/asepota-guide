@@ -227,7 +227,7 @@
   <header class="hero">
     <span class="kicker">ミッション形式 手順書</span>
     <h1>アセポタ アセット導入手順書（案）</h1>
-    <p>アバター1体と衣装2種類を使って、STEP0からタグ管理まで順番に操作しながら覚えます。各手順をチェックして進めてください。</p>
+    <p>アバター1体と衣装2種類を使って、STEP0からタグ管理・VCC管理アセットの共有化まで順番に操作しながら覚えます。各手順をチェックして進めてください。</p>
     <p class="meta">対象：VRChatアバターのUnity改変を行う方　｜　2026年12月28日版</p>
     <nav class="route" aria-label="ミッションの流れ" id="route"></nav>
   </header>
@@ -240,7 +240,7 @@
     <span class="pct" id="pct">0%</span>
     <button type="button" class="btn btn-primary" id="nextBtn">次のミッションへ</button>
     <button type="button" class="btn btn-ghost" id="resetBtn">チェックをリセット</button>
-    <span class="sub" id="progressSub">ミッション 0 / 8 クリア。チェックはこの画面を開いている間だけ保持されます。</span>
+    <span class="sub" id="progressSub">ミッション 0 / 9 クリア。チェックはこの画面を開いている間だけ保持されます。</span>
   </div>
 
   <div class="layout">
@@ -273,6 +273,7 @@
             <tr><td><span class="stepname">STEP4</span></td><td>衣装選択</td><td>衣装を見比べて、使う衣装を確定する</td></tr>
             <tr><td><span class="stepname">STEP5</span></td><td>Prefabコピー</td><td>改変用のPrefabを <code>kaihen</code> フォルダへコピーする</td></tr>
             <tr><td><span class="stepname">随時</span></td><td>タグ管理</td><td>タグを整理する</td></tr>
+            <tr><td><span class="stepname">応用</span></td><td>VCC管理のアセットを共有化</td><td>VCC管理アセットを共有する場合の注意と、バージョンを変える場合の手順を確認する（推奨しません）</td></tr>
           </tbody>
         </table>
 
@@ -290,7 +291,7 @@
             <li>対応OSは<strong>Windows</strong>です。</li>
             <li>リンクしたアセットの編集は、共有元と他のすべてのプロジェクトに反映されます。マテリアルなどを個別に変えたい場合は、STEP5で複製してから編集してください。</li>
             <li>初めて移行する前に、Unityプロジェクトのバックアップを取ってください。</li>
-            <li>「lilToon」「Modular Avatar」のようなVCCでインポートするものは、動作確認が十分ではないため、共有フォルダへの移行やリンクは推奨しません。行う場合は自己責任でお願いします。</li>
+            <li>「lilToon」「Modular Avatar」のようなVCCでインポートするものの共有化については、<a href="#vcc">「応用　VCC管理のアセットを共有化」</a>を必ず確認してください。推奨はしていません。</li>
           </ul>
         </div>
         <ul class="checklist">
@@ -518,6 +519,60 @@
         </ul>
       </section>
 
+      <!-- ================= 応用　VCC管理のアセットを共有化 ================= -->
+      <section class="mission" id="vcc" data-title="応用　VCC管理のアセットを共有化" data-badge="応用">
+        <div class="mission-head"><span class="step-badge">応用</span><span class="clear-stamp">クリア！</span></div>
+        <h2>応用　VCC管理のアセットを共有化</h2>
+        <div class="goal"><b>このミッションのゴール：</b>VCC管理アセットを共有化する場合の危険性と、バージョンを変える場合の手順を理解する。</div>
+
+        <p><strong>VCC（VRChat Creator Companion）で管理しているアセットを共有化することは、推奨しません。</strong>「lilToon」「Modular Avatar」のような、VCCからプロジェクトへインポートするものが該当します。共有化する場合は、以下の内容をよく確認したうえで、自己責任で行ってください。</p>
+
+        <div class="callout danger">
+          <p><span class="tag">⚠️ 最も重要な注意</span></p>
+          <p>あるプロジェクトでVCCから<strong>更新や削除</strong>をすると、共有している実体そのものが書き換わり、<strong>他のすべてのプロジェクトにも影響します</strong>。</p>
+          <p><strong>その結果、各プロジェクトのVCCが記録しているバージョンと、実際に入っている中身のバージョンがずれてしまいます。</strong>VCCの表示上は古いバージョンのままでも、中身は別のバージョンになっている、という状態が起こりえます。どのバージョンが実際に使われているのか分からなくなるため、問題が起きたときの原因の特定も難しくなります。</p>
+        </div>
+
+        <h3>移行方法</h3>
+        <p>初回の移行は、特定のUnityプロジェクトから、通常の移行手順（STEP1）で行えます。VCC管理アセットの場合、移行先は「<code>共有フォルダ/Packages</code>」になります。</p>
+        <ul class="plain">
+          <li><code>com.vrchat.*</code> のパッケージは移行できません。</li>
+        </ul>
+
+        <h3>リンク方法</h3>
+        <p>まだリンクしていないプロジェクトでリンクする場合は、次の順番で行ってください。</p>
+        <ul class="plain">
+          <li><strong>1.</strong> リンクする前に、プロジェクト内にある同名のパッケージを削除しておきます。VCCで追加したものは、VCCから削除してください。</li>
+          <li><strong>2.</strong> 新規プロジェクトの場合は、VCCでプロジェクトを作成するときに、該当のアセットを無効にしたまま作成します。</li>
+          <li><strong>3.</strong> プロジェクトを開いたあと、アセポタでリンクします。</li>
+        </ul>
+
+        <h3>バージョンを変える場合</h3>
+        <ul class="plain">
+          <li><strong>1.</strong> VCCにて、特定のプロジェクトのバージョンを更新します。この時点で、共有フォルダのアセットが更新されます。</li>
+          <li><strong>2.</strong> 更新したプロジェクトを開くと、中身のバージョンとアセポタ管理のバージョンが一致しない旨のメッセージが表示されます。</li>
+          <li><strong>3.</strong> 「中身のバージョン」が、更新したバージョンと一致していれば、OKで問題ありません。</li>
+        </ul>
+
+        <h3>他のプロジェクトについて</h3>
+        <div class="callout danger">
+          <p><span class="tag">⚠️ Resolverの確認画面で更新しないでください</span></p>
+          <p>VCCのバージョンを変更していないプロジェクトを選択すると、バージョンが一致しないことによるResolverの確認画面が表示され、古いバージョンへの復元を行おうとします。<strong>ここで更新すると、古いバージョンに戻ってしまうため、絶対に行わないでください。</strong></p>
+        </div>
+        <ul class="plain">
+          <li>更新を行わず、そのままプロジェクトを開いてください。</li>
+          <li>アセポタのバージョン不一致メッセージには、「中身のバージョン」とVCCの管理バージョンが表示されます。「中身のバージョン」に間違いがなければ、OKで問題ありません。</li>
+        </ul>
+
+        <div class="callout warn">
+          <p><span class="tag">保証について</span>VCC管理のアセットの共有化によって問題が発生した場合も、保証はできません。あらかじめご了承ください。</p>
+        </div>
+
+        <ul class="checklist">
+          <li><label class="check"><input type="checkbox" data-check><span class="txt">理解確認：バージョンを変える場合は、VCCで特定のプロジェクトのバージョンを更新し、アセポタの不一致メッセージで「中身のバージョン」が意図したものか確認してOKする。他のプロジェクトでは、Resolverの確認画面で更新（古いバージョンへの復元）を行わない。</span></label></li>
+        </ul>
+      </section>
+
       <!-- ================= 困ったときは ================= -->
       <section class="mission" id="trouble" data-title="困ったときは" data-badge="参考" data-reference="1">
         <div class="mission-head"><span class="step-badge ref">参考</span></div>
@@ -537,7 +592,7 @@
 
       <div class="finish" id="finish" role="status">
         <h2>全ミッションクリア！</h2>
-        <p>概要説明からタグ管理まで、すべての手順を確認しました。おつかれさまでした。</p>
+        <p>概要説明からVCC管理のアセットを共有化まで、すべての手順を確認しました。おつかれさまでした。</p>
       </div>
 
     </main>
@@ -562,7 +617,7 @@
     a.href = '#' + sec.id;
     a.innerHTML = '<span class="badge' + (sec.hasAttribute('data-reference') ? ' ref' : '') + '"></span><span class="t"></span><span class="state">✓</span>';
     a.querySelector('.badge').textContent = sec.getAttribute('data-badge');
-    a.querySelector('.t').textContent = sec.getAttribute('data-title').replace(/^STEP\d\s*/,'').replace(/^随時\s*/,'');
+    a.querySelector('.t').textContent = sec.getAttribute('data-title').replace(/^STEP\d\s*/,'').replace(/^随時\s*/,'').replace(/^応用[\s　]*/,'');
     li.appendChild(a); tocList.appendChild(li);
     tocLinks[sec.id] = a;
   });
